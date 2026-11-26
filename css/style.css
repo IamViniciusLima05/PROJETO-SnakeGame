@@ -1,0 +1,39 @@
+/* SnakeGame — retrô de celular antigo com tela verde-limão */
+:root { --fundo: #1a1c2c; --tela: #9bbc0f; --escuro: #0f380f; --medio: #306230; --claro: #8bac0f; --texto: #f4f4f4; --amarelo: #ffcd75; }
+[hidden] { display: none !important; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--fundo); color: var(--texto); font: 15px/1.5 "Rubik", system-ui, sans-serif; display: flex; justify-content: center; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--amarelo); outline-offset: 3px; }
+
+.jogo { width: min(520px, 100%); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.marca { margin: 0; font: 22px "Press Start 2P", monospace; color: var(--tela); text-shadow: 3px 3px 0 var(--medio); }
+.placar { display: flex; gap: 14px; font-size: 13px; color: #a7a9be; }
+.placar b { display: block; font: 14px "Press Start 2P", monospace; color: var(--texto); margin-top: 4px; }
+.tela-wrap { position: relative; border: 10px solid #2a2d42; border-radius: 18px; background: var(--tela); box-shadow: inset 0 0 30px rgba(15, 56, 15, .35), 0 20px 40px rgba(0, 0, 0, .4); overflow: hidden; touch-action: none; }
+canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.overlay { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 12px; padding: 18px; background: rgba(155, 188, 15, .93); color: var(--escuro); }
+.overlay h2 { margin: 0; font: 24px/1.3 "Press Start 2P", monospace; }
+.overlay p { margin: 0; font-weight: 600; }
+.dificuldades { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.dificuldades input { position: absolute; opacity: 0; }
+.dificuldades span { display: block; border: 3px solid var(--escuro); border-radius: 10px; padding: 6px 4px; cursor: pointer; font-weight: 700; }
+.dificuldades small { display: block; font-size: 11px; font-weight: 600; opacity: .8; line-height: 1.2; }
+.dificuldades input:checked + span { background: var(--escuro); color: var(--tela); }
+.dificuldades input:focus-visible + span { outline: 3px solid var(--fundo); }
+.btn { justify-self: center; border: 0; background: var(--escuro); color: var(--tela); padding: 12px 28px; border-radius: 12px; font: 14px "Press Start 2P", monospace; cursor: pointer; box-shadow: 0 5px 0 #071d07; }
+.btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #071d07; }
+.teclas { font-size: 12px; opacity: .8; }
+
+.dpad { display: grid; grid-template-columns: repeat(3, 64px); grid-template-rows: repeat(3, 56px); gap: 6px; justify-content: center; grid-template-areas: ". c ." "e p d" ". b ."; }
+.dpad button { border: 0; border-radius: 14px; background: #2a2d42; font-size: 20px; cursor: pointer; box-shadow: 0 4px 0 #11121c; touch-action: manipulation; user-select: none; }
+.dpad button:active { transform: translateY(3px); box-shadow: 0 1px 0 #11121c; background: #3a3e5a; }
+[data-dir="cima"] { grid-area: c; } [data-dir="esq"] { grid-area: e; } [data-dir="dir"] { grid-area: d; } [data-dir="baixo"] { grid-area: b; }
+#pausa { grid-area: p; font-size: 14px; color: #a7a9be; }
+.recordes { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: #a7a9be; }
+.recordes li { background: #23263a; border-radius: 999px; padding: 4px 12px; }
+.recordes b { color: var(--amarelo); }
+
+@media (hover: hover) and (pointer: fine) { .dpad { display: none; } }
+@media (max-height: 760px) and (max-width: 600px) { .dpad { grid-template-rows: repeat(3, 46px); } }

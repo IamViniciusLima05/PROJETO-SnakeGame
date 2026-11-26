@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>SnakeGame | Jogo da cobrinha</title>
+  <meta name="description" content="O clássico jogo da cobrinha no navegador, com três níveis, velocidade progressiva e recorde salvo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="jogo">
+    <header class="hud">
+      <h1 class="marca">SNAKE</h1>
+      <div class="placar"><span>Pontos <b id="pontos">0</b></span><span>Recorde <b id="recorde">0</b></span><span>Nível <b id="nivel-txt">1</b></span></div>
+    </header>
+
+    <div class="tela-wrap">
+      <canvas id="tela" width="480" height="480" aria-label="Tabuleiro do jogo da cobrinha" role="img"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="ov-titulo">SNAKE</h2>
+        <p id="ov-texto">Coma as frutas, cresça e não bata em você mesmo.</p>
+        <div class="dificuldades" role="radiogroup" aria-label="Dificuldade">
+          <label><input type="radio" name="dif" value="facil" checked><span>Fácil<small>atravessa as bordas</small></span></label>
+          <label><input type="radio" name="dif" value="normal"><span>Normal<small>bordas são parede</small></span></label>
+          <label><input type="radio" name="dif" value="dificil"><span>Difícil<small>paredes + obstáculos</small></span></label>
+        </div>
+        <button class="btn" id="jogar">▶ Jogar</button>
+        <p class="teclas">Setas ou W A S D · Espaço pausa · no celular, deslize ou use os botões</p>
+      </div>
+    </div>
+
+    <div class="dpad" aria-label="Controles">
+      <button data-dir="cima" aria-label="Cima">▲</button>
+      <button data-dir="esq" aria-label="Esquerda">◀</button>
+      <button id="pausa" aria-label="Pausar">❚❚</button>
+      <button data-dir="dir" aria-label="Direita">▶</button>
+      <button data-dir="baixo" aria-label="Baixo">▼</button>
+    </div>
+    <ol class="recordes" id="recordes" aria-label="Melhores pontuações"></ol>
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
